@@ -21,11 +21,14 @@ public sealed class MessageLogger : IDisposable
         _topic = topic;
         _simulate = simulate;
 
-        Path = string.IsNullOrWhiteSpace(cfg.Path)
-            ? System.IO.Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                "IotTempSensor", "sent-log.jsonl")
-            : Environment.ExpandEnvironmentVariables(cfg.Path);
+        var raw = Environment.ExpandEnvironmentVariables(cfg.Path ?? string.Empty);
+        Path = string.IsNullOrWhiteSpace(raw)
+            // Empty => next to the executable (works for Debug/Release/published exe).
+            ? System.IO.Path.Combine(AppContext.BaseDirectory, "sent-log.jsonl")
+            // Absolute => use as-is; relative => resolve against the exe folder.
+            : System.IO.Path.IsPathRooted(raw)
+                ? raw
+                : System.IO.Path.Combine(AppContext.BaseDirectory, raw);
 
         var dir = System.IO.Path.GetDirectoryName(Path);
         if (!string.IsNullOrEmpty(dir))

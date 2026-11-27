@@ -17,7 +17,11 @@ public sealed class LogConfig
     /// <summary>When true, append each sent message as a line to <see cref="Path"/>.</summary>
     public bool Enabled { get; set; }
 
-    /// <summary>Target file. Supports %ENV% vars. Empty = %LOCALAPPDATA%\IotTempSensor\sent-log.jsonl.</summary>
+    /// <summary>
+    /// Target file. Supports %ENV% vars. Empty = "sent-log.jsonl" next to the
+    /// executable. Relative paths resolve against the exe folder; absolute paths
+    /// are used as-is.
+    /// </summary>
     public string Path { get; set; } = "";
 }
 

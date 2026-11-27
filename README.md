@@ -59,7 +59,7 @@ time). A committed template is in [`appsettings.sample.json`](appsettings.sample
 | `publish.sendOnlyWhenConnected` | If true, skip ticks while disconnected instead of buffering. |
 | `simulate` | If true, **don't** connect to AWS — log each payload to the status line instead. Lets you demo Start/publish with no certificate or endpoint. |
 | `log.enabled` | If true, append every **sent** message to a file (both simulate and live mode). |
-| `log.path` | Log file path. Supports `%ENV%` vars. Empty = `%LOCALAPPDATA%\IotTempSensor\sent-log.jsonl`. |
+| `log.path` | Log file path. Empty = `sent-log.jsonl` **next to the .exe**. Relative paths resolve against the exe folder; absolute/`%ENV%` paths are used as-is. |
 
 ### Simulate mode
 
@@ -71,7 +71,7 @@ Set it back to `false` for real publishing.
 ### Message log
 
 With `log.enabled: true`, every message that is actually sent is appended as one JSON object
-per line (JSON Lines) to `log.path` (default `%LOCALAPPDATA%\IotTempSensor\sent-log.jsonl`).
+per line (JSON Lines) to `log.path` (default: `sent-log.jsonl` next to the executable).
 This applies in both simulate and live mode, giving an audit trail of what went out:
 
 ```json
