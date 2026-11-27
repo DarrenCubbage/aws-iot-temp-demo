@@ -1,0 +1,8 @@
+## .NET / Visual Studio
+bin/
+obj/
+*.user
+.vs/
+
+## Local, environment-specific config (contains real endpoint / cert details)
+src/IotTempSensor/appsettings.json
